@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeRecall - Gõ Phím Học Từ Vựng Tiếng Anh</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>⌨️ TypeRecall English</h1>
+    <p>Nghe gợi ý • Đoán mặt chữ • Gõ đúng để mở khóa nghĩa</p>
+  </header>
+
+  <div class="container">
+    <!-- MÀN HÌNH 1: DANH SÁCH CẤP ĐỘ & BÀI HỌC -->
+    <div id="menu-screen"></div>
+
+    <!-- MÀN HÌNH 2: KHU VỰC LUYỆN GÕ -->
+    <div id="game-screen" class="game-area">
+      <div class="top-bar">
+        <button class="btn" onclick="backToMenu()">← Quay lại</button>
+        <span id="lesson-title-display" style="font-weight: bold; color: #fff;">Bài 1</span>
+        <span id="progress-display">Từ 1 / 5</span>
+      </div>
+
+      <div class="clue-box">
+        <div class="clue-label">Gợi ý ngữ cảnh (Đoán từ tiếng Anh)</div>
+        <div class="clue-text" id="clue-text">"Something you drink every morning."</div>
+      </div>
+
+      <div class="phonetic-audio">
+        <span class="phonetic" id="phonetic-text">/ˈkɒf.i/</span>
+        <button class="btn" onclick="speakCurrentWord()" title="Nghe lại phát âm">🔊 Nghe phát âm</button>
+      </div>
+
+      <div class="word-slots" id="word-slots"></div>
+
+      <div class="meaning-box locked" id="meaning-box">
+        <span id="meaning-content">🔒 Gõ đúng từ tiếng Anh ở trên để mở khóa nghĩa tiếng Việt</span>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="hint-btn" onclick="useHint()">💡 Gợi ý 1 chữ cái</button>
+        <button class="btn btn-primary" id="next-btn" style="display: none;" onclick="nextWord()">Từ tiếp theo (Enter) →</button>
+      </div>
+    </div>
+  </div>
+
+  
+</body>
+<script src="tienganh.js"> </script>
+</html>
