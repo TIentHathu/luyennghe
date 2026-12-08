@@ -281,6 +281,7 @@ mobileInput.addEventListener('keydown', (e) => {
   }
 });
 
+
 // Giữ hỗ trợ gõ trực tiếp trên máy tính nếu người dùng không bấm vào ô chữ
 document.addEventListener('keydown', (e) => {
   if (document.getElementById('game-screen').style.display !== 'block') return;
@@ -293,3 +294,24 @@ document.addEventListener('keydown', (e) => {
     }
   }
 });
+let toastTimeout;
+
+function useHint() {
+  const toast = document.getElementById('toast-msg');
+  if (!toast) return;
+
+  // Trượt thông báo xuống màn hình
+  toast.style.transform = 'translateX(-50%) translateY(0)';
+
+  // Reset bộ đếm nếu người dùng bấm liên tục
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    toast.style.transform = 'translateX(-50%) translateY(-100px)';
+  }, 2000);
+
+  // Vẫn giữ bàn phím mở để gõ tiếp
+  const mobileInput = document.getElementById('mobile-input');
+  if (mobileInput && !isWordUnlocked) {
+    mobileInput.focus();
+  }
+}
