@@ -162,24 +162,6 @@
       }
     }
 
-    // 8. XỬ LÝ SỰ KIỆN GÕ BÀN PHÍM
-    document.addEventListener('keydown', (e) => {
-      if (document.getElementById('game-screen').style.display !== 'block') return;
-
-      // Nếu đã mở khóa nghĩa, nhấn Enter để qua từ tiếp theo
-      if (isWordUnlocked) {
-        if (e.key === 'Enter') {
-          nextWord();
-        }
-        return;
-      }
-
-      // Chỉ nhận phím chữ cái từ a-z
-      if (/^[a-zA-Z]$/.test(e.key)) {
-        handleLetterInput(e.key.toLowerCase());
-      }
-    });
-
     function handleLetterInput(typedChar) {
       const wordObj = currentLesson.words[currentWordIndex];
       const targetWord = wordObj.word.toLowerCase();
@@ -250,48 +232,58 @@
     // Chạy lần đầu
     renderMenu();
 const mobileInput = document.getElementById('mobile-input');
+let lastInputTime = 0;
 
-// Hàm ép điện thoại bật bàn phím ảo
-function focusMobileInput() {
-  if (mobileInput && !isWordUnlocked) {
-    mobileInput.focus();
-  }
+// 1. Chỉ mở bàn phím khi chạm vào vùng ô chữ
+if (mobileInput) {
+  mobileInput.addEventListener('click', () => {
+    if (!isWordUnlocked) mobileInput.focus();
+  });
+
+  // 2. Xử lý gõ chữ trên ĐIỆN THOẠI (qua sự kiện input)
+  mobileInput.addEventListener('input', (e) => {
+    if (document.getElementById('game-screen').style.display !== 'block') return;
+
+    const val = e.target.value;
+    e.target.value = ''; // Xóa ngay lập tức để tránh bộ gõ điện thoại ghép từ
+    if (!val) return;
+
+    // Chống nhảy đúp ký tự nếu 2 sự kiện bắn ra cách nhau dưới 50ms
+    const now = Date.now();
+    if (now - lastInputTime < 50) return;
+    lastInputTime = now;
+
+    // Chỉ lấy đúng 1 ký tự cuối cùng vừa gõ
+    const char = val.slice(-1).toLowerCase();
+    if (!isWordUnlocked && /^[a-z]$/.test(char)) {
+      handleLetterInput(char);
+    }
+  });
+
+  // Bắt phím Enter trên bàn phím ảo điện thoại
+  mobileInput.addEventListener('keydown', (e) => {
+    if (isWordUnlocked && e.key === 'Enter') {
+      e.preventDefault();
+      nextWord();
+    }
+  });
 }
 
-// Bắt sự kiện nhập ký tự từ bàn phím điện thoại (và cả máy tính)
-mobileInput.addEventListener('input', (e) => {
-  if (document.getElementById('game-screen').style.display !== 'block') return;
-  
-  const val = e.target.value;
-  if (!val) return;
-
-  // Lấy ký tự vừa gõ cuối cùng
-  const lastChar = val.slice(-1);
-  e.target.value = ''; // Xóa ngay để đón ký tự tiếp theo
-
-  if (!isWordUnlocked && /^[a-zA-Z]$/.test(lastChar)) {
-    handleLetterInput(lastChar.toLowerCase());
-  }
-});
-
-// Bắt phím Enter để qua từ tiếp theo
-mobileInput.addEventListener('keydown', (e) => {
-  if (isWordUnlocked && e.key === 'Enter') {
-    nextWord();
-  }
-});
-
-
-// Giữ hỗ trợ gõ trực tiếp trên máy tính nếu người dùng không bấm vào ô chữ
+// 3. Xử lý gõ chữ trên MÁY TÍNH (chỉ chạy khi KHÔNG focus vào mobileInput)
 document.addEventListener('keydown', (e) => {
   if (document.getElementById('game-screen').style.display !== 'block') return;
-  if (document.activeElement !== mobileInput) {
-    focusMobileInput();
-    if (isWordUnlocked && e.key === 'Enter') {
-      nextWord();
-    } else if (!isWordUnlocked && /^[a-zA-Z]$/.test(e.key)) {
-      handleLetterInput(e.key.toLowerCase());
-    }
+  
+  // Nếu đang dùng mobileInput thì bỏ qua sự kiện này để không bị lặp 2 lần
+  if (document.activeElement === mobileInput) return;
+
+  if (isWordUnlocked && e.key === 'Enter') {
+    nextWord();
+  } else if (!isWordUnlocked && /^[a-zA-Z]$/.test(e.key)) {
+    const now = Date.now();
+    if (now - lastInputTime < 50) return;
+    lastInputTime = now;
+
+    handleLetterInput(e.key.toLowerCase());
   }
 });
 let toastTimeout;
@@ -305,6 +297,7 @@ function useHint() {
 
   // Reset bộ đếm nếu người dùng bấm liên tục
   clearTimeout(toastTimeout);
+  
   toastTimeout = setTimeout(() => {
     toast.style.transform = 'translateX(-50%) translateY(-100px)';
   }, 2000);
