@@ -269,12 +269,12 @@ if (mobileInput) {
   });
 }
 
-// 3. Xử lý gõ chữ trên MÁY TÍNH (chỉ chạy khi KHÔNG focus vào mobileInput)
+// 3. Xử lý gõ chữ trên MÁY TÍNH, bỏ qua sự kiện xuất phát từ mobileInput
 document.addEventListener('keydown', (e) => {
   if (document.getElementById('game-screen').style.display !== 'block') return;
   
-  // Nếu đang dùng mobileInput thì bỏ qua sự kiện này để không bị lặp 2 lần
-  if (document.activeElement === mobileInput) return;
+  // Bàn phím điện thoại có thể phát keydown dù input không còn được focus.
+  if (e.target === mobileInput || document.activeElement === mobileInput) return;
 
   if (isWordUnlocked && e.key === 'Enter') {
     nextWord();
