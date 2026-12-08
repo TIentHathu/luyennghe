@@ -232,6 +232,7 @@
     // Chạy lần đầu
     renderMenu();
 const mobileInput = document.getElementById('mobile-input');
+const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
 let lastInputTime = 0;
 
 // 1. Chỉ mở bàn phím khi chạm vào vùng ô chữ
@@ -273,8 +274,8 @@ if (mobileInput) {
 document.addEventListener('keydown', (e) => {
   if (document.getElementById('game-screen').style.display !== 'block') return;
   
-  // Bàn phím điện thoại có thể phát keydown dù input không còn được focus.
-  if (e.target === mobileInput || document.activeElement === mobileInput) return;
+  // Trên thiết bị cảm ứng, chỉ nhận chữ qua input để tránh xử lý hai lần.
+  if (isTouchDevice || e.target === mobileInput || document.activeElement === mobileInput) return;
 
   if (isWordUnlocked && e.key === 'Enter') {
     nextWord();
