@@ -36,9 +36,16 @@
       </div>
 
       <div class="word-slots" id="word-slots"></div>
-      <div class="word-slots" id="word-slots" onclick="focusMobileInput()"></div>
-<!-- Thêm dòng dưới đây để kích hoạt bàn phím điện thoại -->
-<input type="text" id="mobile-input" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" style="position: fixed; opacity: 0; top: -100px; left: 0;" />
+      <div style="position: relative; display: inline-block; margin: 1.5rem 0;">
+  <!-- Khung hiển thị các ô chữ -->
+  <div class="word-slots" id="word-slots" style="margin: 0;"></div>
+  
+  <!-- Ô input thật nằm đè lên đúng vị trí các ô chữ để chạm vào là lên bàn phím -->
+  <input type="text" id="mobile-input" 
+    autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+    style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.01; font-size: 16px; border: none; background: transparent; color: transparent; caret-color: transparent; cursor: pointer;" />
+</div>
+<button class="btn" onclick="document.getElementById('mobile-input').focus()">⌨️ Bật bàn phím</button>
 
       <div class="meaning-box locked" id="meaning-box">
         <span id="meaning-content">🔒 Gõ đúng từ tiếng Anh ở trên để mở khóa nghĩa tiếng Việt</span>

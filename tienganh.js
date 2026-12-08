@@ -92,14 +92,17 @@
 
     // 4. BẮT ĐẦU BÀI HỌC
     function startLesson(lesson) {
-      currentLesson = lesson;
-      currentWordIndex = 0;
-      document.getElementById('menu-screen').style.display = 'none';
-      document.getElementById('game-screen').style.display = 'block';
-      document.getElementById('lesson-title-display').innerText = lesson.title;
-      loadWord();
-    }
-
+  currentLesson = lesson;
+  currentWordIndex = 0;
+  document.getElementById('menu-screen').style.display = 'none';
+  document.getElementById('game-screen').style.display = 'block';
+  document.getElementById('lesson-title-display').innerText = lesson.title;
+  loadWord();
+  
+  // Kích hoạt bàn phím ngay khi người dùng chạm chọn bài học
+  const input = document.getElementById('mobile-input');
+  if (input) input.focus();
+}
     function backToMenu() {
       window.speechSynthesis.cancel();
       document.getElementById('game-screen').style.display = 'none';
