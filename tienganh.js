@@ -102,6 +102,20 @@
     let isWordUnlocked = false;
     let completedLessons = JSON.parse(localStorage.getItem('typeRecall_completed')) || [];
 
+    // Định dạng phiên âm ngắn gọn giống Google Translate
+    function formatGooglePhonetic(phonetic) {
+      return phonetic
+        .replace(/^\/|\/$/g, '')
+        .replace(/[ˈˌ]/g, '')
+        .replace(/\./g, '')
+        .replace(/ɔː/g, 'ɔ')
+        .replace(/ɑː/g, 'ɑ')
+        .replace(/ɜː/g, 'ɜ')
+        .replace(/uː/g, 'u')
+        .replace(/iː/g, 'i')
+        .replace(/eː/g, 'e');
+    }
+
     // 3. KHỞI TẠO MENU BÀI HỌC
     function renderMenu() {
       const menuScreen = document.getElementById('menu-screen');
@@ -160,7 +174,7 @@
 
       document.getElementById('progress-display').innerText = `Từ ${currentWordIndex + 1} / ${currentLesson.words.length}`;
       document.getElementById('clue-text').innerText = `"${wordObj.clue}"`;
-      document.getElementById('phonetic-text').innerText = wordObj.phonetic;
+      document.getElementById('phonetic-text').innerText = formatGooglePhonetic(wordObj.phonetic);
 
       // Khóa nghĩa tiếng Việt
       const meaningBox = document.getElementById('meaning-box');
