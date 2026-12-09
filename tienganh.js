@@ -148,7 +148,7 @@
       const word = currentLesson.words[currentWordIndex].word;
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(word);
-      utterance.lang = 'en-US';
+      utterance.lang = 'en-UK';
       utterance.rate = 0.9; // Đọc hơi chậm một chút cho dễ nghe
       window.speechSynthesis.speak(utterance);
     }
