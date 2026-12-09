@@ -11,7 +11,19 @@
               { word: "coffee", phonetic: "/ˈkɒf.i/", clue: "A hot dark drink that helps you wake up in the morning.", meaning: "Cà phê (danh từ)" },
               { word: "habit", phonetic: "/ˈhæb.ɪt/", clue: "Something you do often and regularly.", meaning: "Thói quen (danh từ)" },
               { word: "sleep", phonetic: "/sliːp/", clue: "You do this at night with your eyes closed.", meaning: "Ngủ (động từ / danh từ)" },
-              { word: "water", phonetic: "/ˈwɔː.tər/", clue: "Clear liquid that falls as rain and you drink every day.", meaning: "Nước (danh từ)" }
+              { word: "water", phonetic: "/ˈwɔː.tər/", clue: "Clear liquid that falls as rain and you drink every day.", meaning: "Nước (danh từ)" },
+              { word: "lazy", phonetic: "/ˈleɪ.zi/", clue: "Not wanting to work or do anything.", meaning: "Lười biếng (tính từ)" },
+              { word: "read", phonetic: "/riːd/", clue: "To look at words and understand what they mean.", meaning: "Đọc (động từ)" },
+              { word: "morning", phonetic: "/ˈmɔː.nɪŋ/", clue: "The first part of the day, after you wake up.", meaning: "Buổi sáng (danh từ)" },
+              { word: "breakfast", phonetic: "/ˈbrek.fəst/", clue: "The meal you eat early in the day.", meaning: "Bữa sáng (danh từ)" },
+              { word: "shower", phonetic: "/ˈʃaʊ.ər/", clue: "A bath in which water falls over you from above.", meaning: "Tắm bằng vòi sen (danh từ / động từ)" },
+              { word: "exercise", phonetic: "/ˈek.sə.saɪz/", clue: "Physical activity that makes your body healthy and strong.", meaning: "Tập thể dục (danh từ / động từ)" },
+              { word: "commute", phonetic: "/kəˈmjuːt/", clue: "To travel regularly from home to work or school.", meaning: "Đi làm / đi học đều đặn (động từ)" },
+              { word: "tired", phonetic: "/taɪəd/", clue: "Feeling that you need to rest or sleep.", meaning: "Mệt (tính từ)" },
+              { word: "wake", phonetic: "/weɪk/", clue: "To stop sleeping.", meaning: "Thức dậy (động từ)" },
+              { word: "brush", phonetic: "/brʌʃ/", clue: "To clean something, often teeth or hair, with a small tool.", meaning: "Chải / đánh (động từ)" },
+              { word: "healthy", phonetic: "/ˈhel.θi/", clue: "Strong and in good physical condition.", meaning: "Khỏe mạnh (tính từ)" },
+              { word: "early", phonetic: "/ˈɜː.li/", clue: "Near the beginning of a period or before the usual time.", meaning: "Sớm (trạng từ / tính từ)" }
             ]
           },
           {
@@ -21,7 +33,17 @@
               { word: "focus", phonetic: "/ˈfəʊ.kəs/", clue: "To give all your attention to one thing.", meaning: "Tập trung (động từ)" },
               { word: "learn", phonetic: "/lɜːn/", clue: "To get knowledge or a new skill.", meaning: "Học hỏi (động từ)" },
               { word: "write", phonetic: "/raɪt/", clue: "To make letters or words on paper or a screen.", meaning: "Viết (động từ)" },
-              { word: "share", phonetic: "/ʃeər/", clue: "To give a part of something you have to others.", meaning: "Chia sẻ (động từ)" }
+              { word: "share", phonetic: "/ʃeər/", clue: "To give a part of something you have to others.", meaning: "Chia sẻ (động từ)" },
+              { word: "listen", phonetic: "/ˈlɪs.ən/", clue: "To pay attention to a sound or what someone is saying.", meaning: "Nghe (động từ)" },
+              { word: "speak", phonetic: "/spiːk/", clue: "To say words and talk to someone.", meaning: "Nói (động từ)" },
+              { word: "open", phonetic: "/ˈəʊ.pən/", clue: "To move something so it is no longer closed.", meaning: "Mở (động từ / tính từ)" },
+              { word: "close", phonetic: "/kləʊz/", clue: "To move something so it is shut.", meaning: "Đóng (động từ)" },
+              { word: "cook", phonetic: "/kʊk/", clue: "To prepare food by heating it.", meaning: "Nấu ăn (động từ)" },
+              { word: "clean", phonetic: "/kliːn/", clue: "To remove dirt or make something tidy.", meaning: "Làm sạch (động từ / tính từ)" },
+              { word: "help", phonetic: "/help/", clue: "To make it easier for someone to do something.", meaning: "Giúp đỡ (động từ)" },
+              { word: "walk", phonetic: "/wɔːk/", clue: "To move forward by putting one foot after the other.", meaning: "Đi bộ (động từ)" },
+              { word: "run", phonetic: "/rʌn/", clue: "To move quickly on foot.", meaning: "Chạy (động từ)" },
+              { word: "watch", phonetic: "/wɒtʃ/", clue: "To look at something carefully or for a period of time.", meaning: "Xem (động từ)" }
             ]
           }
         ]
@@ -36,7 +58,17 @@
               { word: "deadline", phonetic: "/ˈded.laɪn/", clue: "A time or day by which a project must be finished.", meaning: "Hạn chót (danh từ)" },
               { word: "meeting", phonetic: "/ˈmiː.tɪŋ/", clue: "An event where people come together to discuss work.", meaning: "Cuộc họp (danh từ)" },
               { word: "salary", phonetic: "/ˈsæl.ər.i/", clue: "Money that employees receive every month for doing their job.", meaning: "Tiền lương (danh từ)" },
-              { word: "client", phonetic: "/ˈklaɪ.ənt/", clue: "A customer who pays for a professional service.", meaning: "Khách hàng (danh từ)" }
+              { word: "client", phonetic: "/ˈklaɪ.ənt/", clue: "A customer who pays for a professional service.", meaning: "Khách hàng (danh từ)" },
+              { word: "employee", phonetic: "/ɪmˈplɔɪ.iː/", clue: "A person who works for a company or organization.", meaning: "Nhân viên (danh từ)" },
+              { word: "manager", phonetic: "/ˈmæn.ɪ.dʒər/", clue: "A person who organizes people or work.", meaning: "Quản lý (danh từ)" },
+              { word: "colleague", phonetic: "/ˈkɒl.iːɡ/", clue: "A person you work with.", meaning: "Đồng nghiệp (danh từ)" },
+              { word: "schedule", phonetic: "/ˈʃed.juːl/", clue: "A plan that shows dates and times for activities.", meaning: "Lịch trình (danh từ)" },
+              { word: "report", phonetic: "/rɪˈpɔːt/", clue: "A written or spoken account of information or work.", meaning: "Báo cáo (danh từ)" },
+              { word: "project", phonetic: "/ˈprɒdʒ.ekt/", clue: "A planned piece of work with a clear goal.", meaning: "Dự án (danh từ)" },
+              { word: "office", phonetic: "/ˈɒf.ɪs/", clue: "A room or building where people do administrative work.", meaning: "Văn phòng (danh từ)" },
+              { word: "promotion", phonetic: "/prəˈməʊ.ʃən/", clue: "A move to a higher position or rank at work.", meaning: "Thăng chức (danh từ)" },
+              { word: "task", phonetic: "/tɑːsk/", clue: "A piece of work that someone has to do.", meaning: "Nhiệm vụ (danh từ)" },
+              { word: "training", phonetic: "/ˈtreɪ.nɪŋ/", clue: "The process of learning skills for a job.", meaning: "Đào tạo (danh từ)" }
             ]
           },
           {
@@ -46,7 +78,17 @@
               { word: "browser", phonetic: "/ˈbraʊ.zər/", clue: "Software like Chrome or Safari used to surf the internet.", meaning: "Trình duyệt web (danh từ)" },
               { word: "deploy", phonetic: "/dɪˈplɔɪ/", clue: "To release software or a website so users can use it.", meaning: "Triển khai hệ thống (động từ)" },
               { word: "database", phonetic: "/ˈdeɪ.tə.beɪs/", clue: "An organized collection of data stored in a computer.", meaning: "Cơ sở dữ liệu (danh từ)" },
-              { word: "keyboard", phonetic: "/ˈkiː.bɔːd/", clue: "The device with buttons you are typing on right now.", meaning: "Bàn phím (danh từ)" }
+              { word: "keyboard", phonetic: "/ˈkiː.bɔːd/", clue: "The device with buttons you are typing on right now.", meaning: "Bàn phím (danh từ)" },
+              { word: "website", phonetic: "/ˈweb.saɪt/", clue: "A set of pages on the internet about a subject or organization.", meaning: "Trang web (danh từ)" },
+              { word: "server", phonetic: "/ˈsɜː.vər/", clue: "A computer that provides data or services to other computers.", meaning: "Máy chủ (danh từ)" },
+              { word: "code", phonetic: "/kəʊd/", clue: "Instructions written for a computer.", meaning: "Mã / lập trình (danh từ / động từ)" },
+              { word: "software", phonetic: "/ˈsɒft.weər/", clue: "Programs and applications that run on a computer.", meaning: "Phần mềm (danh từ)" },
+              { word: "network", phonetic: "/ˈnet.wɜːk/", clue: "A system that connects computers or electronic devices.", meaning: "Mạng (danh từ)" },
+              { word: "security", phonetic: "/sɪˈkjʊə.rə.ti/", clue: "Protection against danger, damage, or unauthorized access.", meaning: "Bảo mật (danh từ)" },
+              { word: "update", phonetic: "/ʌpˈdeɪt/", clue: "A new version or information that improves a system.", meaning: "Cập nhật (danh từ / động từ)" },
+              { word: "mobile", phonetic: "/ˈməʊ.baɪl/", clue: "Designed to be carried and used while moving.", meaning: "Di động (tính từ)" },
+              { word: "backup", phonetic: "/ˈbæk.ʌp/", clue: "A copy of data kept safe in case the original is lost.", meaning: "Sao lưu (danh từ)" },
+              { word: "password", phonetic: "/ˈpɑːs.wɜːd/", clue: "A secret word or phrase used to access an account.", meaning: "Mật khẩu (danh từ)" }
             ]
           }
         ]
