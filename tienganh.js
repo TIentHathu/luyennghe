@@ -190,8 +190,17 @@
       const word = currentLesson.words[currentWordIndex].word;
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(word);
-      utterance.lang = 'en-UK';
+      utterance.lang = 'en-GB';
       utterance.rate = 0.9; // Đọc hơi chậm một chút cho dễ nghe
+
+      const britishVoice = window.speechSynthesis
+        .getVoices()
+        .find(voice => /^en-GB$/i.test(voice.lang));
+
+      if (britishVoice) {
+        utterance.voice = britishVoice;
+      }
+
       window.speechSynthesis.speak(utterance);
     }
 
